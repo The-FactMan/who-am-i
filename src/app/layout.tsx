@@ -7,6 +7,8 @@ const gothicA1 = Gothic_A1({
   weight: ["400", "700", "800"],
   subsets: ["latin"],
   variable: "--font-gothic-a1",
+  // 켜 두면 한글 글꼴 조각 187개(약 1.5MB)를 화면에 쓰지 않아도 모두 미리 받는다.
+  preload: false,
 });
 
 export const metadata: Metadata = {
