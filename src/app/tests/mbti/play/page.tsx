@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import { questions } from "@/data/mbti/questions";
 import { calculateMbtiResult, type Answer } from "@/lib/mbti";
 import { saveAnswers, useSavedAnswers } from "@/lib/saved-answers";
@@ -14,12 +14,16 @@ const answerButtons: readonly { answer: Answer; optionIndex: 0 | 1; label: strin
   { answer: 3, optionIndex: 1, label: "매우" },
 ];
 
+// 답을 고른 직후 이 시간(ms) 안에 들어온 클릭은 더블클릭으로 보고 무시한다.
+const doubleClickGuardMs = 250;
+
 export default function MbtiPlayPage() {
   const router = useRouter();
   const answers = useSavedAnswers();
   // 직접 넘기기 전(null)에는 아직 답하지 않은 첫 문항을 보여준다. 새로고침하면 여기서 이어진다.
   const [movedIndex, setMovedIndex] = useState<number | null>(null);
   const [isFinished, setIsFinished] = useState(false);
+  const lastSelectedAt = useRef(0);
 
   if (!answers) {
     return <p className="px-6 py-24 text-center text-muted">질문을 불러오고 있어요.</p>;
@@ -30,7 +34,9 @@ export default function MbtiPlayPage() {
 
   function handleSelect(event: MouseEvent, answer: Answer) {
     // 더블클릭의 두 번째 클릭이 다음 문항의 답으로 들어가는 것을 막는다.
-    if (!answers || event.detail > 1) return;
+    // event.detail(연속 클릭 횟수)로 막으면 같은 자리를 이어서 누를 때 계속 무시된다.
+    if (!answers || event.timeStamp - lastSelectedAt.current < doubleClickGuardMs) return;
+    lastSelectedAt.current = event.timeStamp;
 
     const nextAnswers = [...answers];
     nextAnswers[index] = answer;
