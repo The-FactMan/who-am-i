@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4f6f1;
+  --color-ink: #1c2b26;
+  --color-muted: #52625b;
+  --color-line: #c3ccc4;
+  --color-accent: #14614a;
+  --font-sans:
+    "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  /* 한글이 단어 중간에서 줄바꿈되지 않게 한다 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
