@@ -6,6 +6,7 @@ import { typeAnimals } from "../data/mbti/type-animals";
 import { typeDescriptions } from "../data/mbti/type-descriptions";
 import {
   calculateMbtiResult,
+  findCloseTypes,
   mbtiTypeSlugs,
   parseMbtiType,
   type Answer,
@@ -128,6 +129,29 @@ describe("calculateMbtiResult", () => {
     expect(() =>
       calculateMbtiResult(answersFor("INFP", "매우").slice(1)),
     ).toThrow();
+  });
+});
+
+describe("findCloseTypes", () => {
+  const closeTypesOf = (type: string, percents: number[]) =>
+    findCloseTypes({
+      type,
+      axisResults: axes.map(([first, second], index) => ({
+        first,
+        second,
+        firstPercent: percents[index],
+      })),
+    }).map((closeType) => closeType.type);
+
+  it("거의 반반인 기준마다 한 글자만 바꾼 유형을 찾는다", () => {
+    expect(closeTypesOf("ISFJ", [48, 52, 44, 56])).toEqual(["ESFJ", "INFJ"]);
+  });
+
+  it("45~55%만 거의 반반으로 본다", () => {
+    expect(closeTypesOf("INFP", [45, 44, 44, 44])).toEqual(["ENFP"]);
+    expect(closeTypesOf("ESTJ", [55, 56, 56, 56])).toEqual(["ISTJ"]);
+    expect(closeTypesOf("INFP", [44, 44, 44, 44])).toEqual([]);
+    expect(closeTypesOf("ESTJ", [56, 56, 56, 56])).toEqual([]);
   });
 });
 

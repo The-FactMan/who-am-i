@@ -53,6 +53,24 @@ export function calculateMbtiResult(answers: readonly Answer[]): {
   };
 }
 
+// 기준마다 9문항이면 이 범위에 드는 값은 52:48뿐이다. 그다음은 56:44이다.
+const closePercent = { min: 45, max: 55 };
+
+/** 비율이 거의 반반인 기준마다, 그 글자만 반대로 바꾼 유형을 찾는다. */
+export function findCloseTypes({
+  type,
+  axisResults,
+}: {
+  type: string;
+  axisResults: readonly AxisResult[];
+}): { first: Preference; second: Preference; type: string }[] {
+  return axisResults.flatMap(({ first, second, firstPercent }, index) => {
+    if (firstPercent < closePercent.min || firstPercent > closePercent.max) return [];
+    const opposite = type[index] === first ? second : first;
+    return [{ first, second, type: type.slice(0, index) + opposite + type.slice(index + 1) }];
+  });
+}
+
 /** 주소의 유형(예: "infp")을 성향 네 개로 나눈다. 없는 유형이면 null. */
 export function parseMbtiType(type: string): Preference[] | null {
   if (type.length !== axes.length) return null;

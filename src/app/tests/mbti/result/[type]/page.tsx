@@ -9,6 +9,7 @@ import { mbtiTypeSlugs, parseMbtiType } from "@/lib/mbti";
 import { AnimalImage } from "../../animal-image";
 import { TestLink } from "../../test-link";
 import { AxisPercents } from "./axis-percents";
+import { CloseTypes } from "./close-types";
 import { Compatibility, type RankedType } from "./compatibility";
 import { ResultIntro } from "./result-intro";
 import { ShareButton } from "./share-button";
@@ -105,6 +106,8 @@ export default async function MbtiResultPage({
         <div className="md:hidden">
           <AxisPercents type={type} />
         </div>
+        {/* 왼쪽 칸에 두면 길어져서 고정했을 때 아래가 잘린다. */}
+        <CloseTypes type={type} />
 
         <h2 className="mt-12 text-2xl font-extrabold">이런 점이 빛나요</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-(--type-accent)">
