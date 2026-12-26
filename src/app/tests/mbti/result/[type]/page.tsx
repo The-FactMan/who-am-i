@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { preferenceDescriptions } from "@/data/mbti/preferences";
 import { typeAnimals } from "@/data/mbti/type-animals";
@@ -152,6 +153,12 @@ export default async function MbtiResultPage({
 
         <ShareButton title={`${type} ${animal.name} | who am i 성격 유형 검사`} />
         <TestLink className="mt-3 block rounded-2xl bg-forest px-6 py-4 text-center text-lg font-bold text-white hover:opacity-90" />
+        <Link
+          href="/tests/mbti/types"
+          className="mt-2 block rounded-2xl px-6 py-3 text-center font-bold underline underline-offset-4"
+        >
+          16가지 유형 모두 보기
+        </Link>
         <p className="mt-6 text-sm leading-relaxed text-muted">
           재미로 보는 간단한 검사이며 공식 MBTI® 검사가 아닙니다.
         </p>
