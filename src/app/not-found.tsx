@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AnimalImage } from "./tests/mbti/animal-image";
+
+export const metadata: Metadata = {
+  title: "없는 페이지 | who am i",
+};
 
 export default function NotFound() {
   return (

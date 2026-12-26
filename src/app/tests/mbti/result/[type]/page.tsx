@@ -94,7 +94,10 @@ export default async function MbtiResultPage({
           <ResultIntro type={type} />
         </p>
         <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4">
-          <h1 className="text-7xl leading-none font-extrabold tracking-tighter">{type}</h1>
+          {/* 글자 크기를 크게 설정한 기기에서 네 글자가 두 줄로 나뉘지 않게 화면 폭으로 제한한다. */}
+          <h1 className="text-[min(4.5rem,23vw)] leading-none font-extrabold tracking-tighter md:text-[min(4.5rem,17vw)]">
+            {type}
+          </h1>
           <p className="text-2xl font-extrabold text-(--type-accent)">{animal.name}</p>
         </div>
         <p className="mt-5 text-2xl leading-snug font-extrabold">{typeDescription.title}</p>
