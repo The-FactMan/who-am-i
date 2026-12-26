@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { preferenceDescriptions } from "@/data/mbti/preferences";
 import { typeDescriptions } from "@/data/mbti/type-descriptions";
 import { mbtiTypeSlugs, parseMbtiType } from "@/lib/mbti";
+import { RestartLink } from "../../restart-link";
+import { AxisPercents } from "./axis-percents";
 
 // 16개 유형 말고 다른 주소는 404로 처리한다.
 export const dynamicParams = false;
@@ -34,6 +35,8 @@ export default async function MbtiResultPage({
 
       <p className="mt-4 text-xl leading-snug font-bold">{typeDescription.title}</p>
       <p className="mt-3 leading-relaxed text-muted">{typeDescription.summary}</p>
+
+      <AxisPercents type={type.toUpperCase()} />
 
       <h2 className="mt-10 text-lg font-bold">이런 점이 빛나요</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-accent">
@@ -72,12 +75,9 @@ export default async function MbtiResultPage({
         })}
       </dl>
 
-      <Link
-        href="/tests/mbti/play"
-        className="mt-8 block rounded-lg border-2 border-accent px-6 py-4 text-center text-lg font-bold text-accent hover:bg-accent hover:text-white"
-      >
+      <RestartLink className="mt-8 block rounded-lg border-2 border-accent px-6 py-4 text-center text-lg font-bold text-accent hover:bg-accent hover:text-white">
         다시 검사하기
-      </Link>
+      </RestartLink>
       <p className="mt-6 text-sm leading-relaxed text-muted">
         재미로 보는 간단한 검사이며 공식 MBTI® 검사가 아닙니다.
       </p>

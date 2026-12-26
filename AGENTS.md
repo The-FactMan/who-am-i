@@ -20,9 +20,10 @@
 |---|---|---|
 | 문항 | Question | |
 | 선택지 | Option | |
-| 고른 답 | Answer | |
+| 고른 답 | Answer | 0~3. 뜻은 `src/lib/mbti.ts`에 있음 |
 | 기준 (E/I 등) | Axis | 복수형은 axes |
 | 성향 (E, I 등 한 글자) | Preference | |
+| 기준별 비율 | Percent | |
 | 유형 (INFP 등) | Type | 주소에 쓰는 소문자 이름은 Slug |
 
 <!-- BEGIN:nextjs-agent-rules -->

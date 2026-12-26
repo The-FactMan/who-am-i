@@ -2,34 +2,50 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type MouseEvent } from "react";
-import type { Preference } from "@/data/mbti/preferences";
 import { questions } from "@/data/mbti/questions";
-import { calculateMbtiType } from "@/lib/mbti";
+import { calculateMbtiResult, type Answer } from "@/lib/mbti";
+import { saveAnswers, useSavedAnswers } from "@/lib/saved-answers";
+
+const answerButtons: readonly (readonly { answer: Answer; label: string }[])[] = [
+  [
+    { answer: 0, label: "매우" },
+    { answer: 1, label: "조금" },
+  ],
+  [
+    { answer: 2, label: "조금" },
+    { answer: 3, label: "매우" },
+  ],
+];
 
 export default function MbtiPlayPage() {
   const router = useRouter();
-  const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<Preference[]>([]);
+  const answers = useSavedAnswers();
+  // 직접 넘기기 전(null)에는 아직 답하지 않은 첫 문항을 보여준다. 새로고침하면 여기서 이어진다.
+  const [movedIndex, setMovedIndex] = useState<number | null>(null);
   const [isFinished, setIsFinished] = useState(false);
 
+  if (!answers) {
+    return <p className="my-auto text-center text-muted">질문을 불러오고 있어요.</p>;
+  }
+
+  const index = movedIndex ?? Math.min(answers.length, questions.length - 1);
   const question = questions[index];
 
-  function handleSelect(event: MouseEvent, preference: Preference) {
+  function handleSelect(event: MouseEvent, answer: Answer) {
     // 더블클릭의 두 번째 클릭이 다음 문항의 답으로 들어가는 것을 막는다.
-    if (event.detail > 1) return;
+    if (!answers || event.detail > 1) return;
 
     const nextAnswers = [...answers];
-    nextAnswers[index] = preference;
-    setAnswers(nextAnswers);
+    nextAnswers[index] = answer;
+    saveAnswers(nextAnswers);
 
     if (index < questions.length - 1) {
-      setIndex(index + 1);
+      setMovedIndex(index + 1);
       return;
     }
     setIsFinished(true);
-    router.push(
-      `/tests/mbti/result/${calculateMbtiType(nextAnswers).toLowerCase()}`,
-    );
+    const { type } = calculateMbtiResult(nextAnswers);
+    router.push(`/tests/mbti/result/${type.toLowerCase()}`);
   }
 
   return (
@@ -39,7 +55,7 @@ export default function MbtiPlayPage() {
           <button
             type="button"
             disabled={isFinished}
-            onClick={() => setIndex(index - 1)}
+            onClick={() => setMovedIndex(index - 1)}
             className="-ml-3 min-h-11 cursor-pointer px-3 font-bold text-accent"
           >
             이전 질문
@@ -62,29 +78,34 @@ export default function MbtiPlayPage() {
         <h1 aria-live="polite" className="min-h-24 text-2xl leading-snug font-bold">
           {question.text}
         </h1>
-        <div className="mt-6 grid gap-3">
-          {question.options.map(({ label, preference }, optionIndex) => {
-            const isSelected = answers[index] === preference;
-            return (
-              <button
-                key={optionIndex}
-                type="button"
-                disabled={isFinished}
-                aria-pressed={isSelected}
-                onClick={(event) => handleSelect(event, preference)}
-                className={`min-h-20 cursor-pointer rounded-lg border-2 bg-white px-5 py-4 text-left text-lg hover:border-accent ${
-                  isSelected ? "border-accent" : "border-line"
-                }`}
-              >
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          {question.options.map(({ label }, optionIndex) => (
+            <div
+              key={optionIndex}
+              role="group"
+              aria-label={label}
+              className="flex flex-col rounded-lg border-2 border-line bg-white p-3"
+            >
+              {/* 문항이 바뀌어도 버튼 위치가 움직이지 않게 높이를 넉넉히 잡는다. */}
+              <p className="mb-4 flex min-h-32 grow items-center justify-center text-center leading-relaxed sm:text-lg">
                 {label}
-                {isSelected && (
-                  <span className="mt-1 block text-sm font-bold text-accent">
-                    고른 답
-                  </span>
-                )}
-              </button>
-            );
-          })}
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {answerButtons[optionIndex].map(({ answer, label: buttonLabel }) => (
+                  <button
+                    key={answer}
+                    type="button"
+                    disabled={isFinished}
+                    aria-pressed={answers[index] === answer}
+                    onClick={(event) => handleSelect(event, answer)}
+                    className="min-h-14 cursor-pointer rounded-md border-2 border-accent font-bold text-accent hover:bg-paper aria-pressed:bg-accent aria-pressed:text-white"
+                  >
+                    {buttonLabel}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
         <p role="status" className="mt-6 min-h-6 text-muted">
           {isFinished && "결과를 여는 중이에요."}

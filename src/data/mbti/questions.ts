@@ -9,8 +9,8 @@ export type Question = {
 type Option = { label: string; preference: Preference };
 
 // 공식 MBTI나 다른 검사 사이트의 문항은 저작권이 있어 직접 쓴 문항만 넣는다.
-// 기준마다 3문항(홀수)이라 동점이 나오지 않는다. 문항 수를 바꿀 때도 홀수를 지킨다.
-// 늘 첫 번째 답만 골라도 한쪽으로 쏠리지 않게 답의 순서를 섞어 두었다.
+// 기준마다 9문항(홀수)이라 동점이 나오지 않는다. 문항 수를 바꿀 때도 홀수를 지킨다.
+// 늘 왼쪽 답만 골라도 한쪽 성향으로 쏠리지 않게 답의 순서를 섞어 두었다.
 export const questions: readonly Question[] = [
   {
     id: "friday-evening",
@@ -106,6 +106,198 @@ export const questions: readonly Question[] = [
     options: [
       { label: "그때그때 끌리는 대로 시간을 보낸다", preference: "P" },
       { label: "빈 시간에 할 일을 바로 다시 정한다", preference: "J" },
+    ],
+  },
+  {
+    id: "contact-method",
+    text: "친한 친구와 연락할 때 더 편한 방법은?",
+    options: [
+      { label: "천천히 생각하고 보내는 메시지", preference: "I" },
+      { label: "바로 목소리를 듣는 전화", preference: "E" },
+    ],
+  },
+  {
+    id: "first-recipe",
+    text: "처음 만드는 요리를 할 때 나는?",
+    options: [
+      { label: "적힌 양과 순서를 그대로 따른다", preference: "S" },
+      { label: "떠오르는 대로 조금씩 바꿔 본다", preference: "N" },
+    ],
+  },
+  {
+    id: "late-friend",
+    text: "친구가 약속에 30분 늦었다. 더 신경 쓰이는 것은?",
+    options: [
+      { label: "미안해하는 친구의 마음", preference: "F" },
+      { label: "늦은 이유와 달라진 일정", preference: "T" },
+    ],
+  },
+  {
+    id: "my-room",
+    text: "평소 내 책상이나 방의 모습은?",
+    options: [
+      { label: "물건마다 제자리가 있다", preference: "J" },
+      { label: "어질러져 있어도 찾을 수는 있다", preference: "P" },
+    ],
+  },
+  {
+    id: "focus-place",
+    text: "집중해야 할 일이 있을 때 더 끌리는 곳은?",
+    options: [
+      { label: "사람들이 오가는 카페", preference: "E" },
+      { label: "혼자 있는 조용한 방", preference: "I" },
+    ],
+  },
+  {
+    id: "window-thoughts",
+    text: "멍하니 창밖을 볼 때 머릿속에 떠오르는 것은?",
+    options: [
+      { label: "“만약에”로 시작하는 상상", preference: "N" },
+      { label: "오늘 있었던 일이나 할 일", preference: "S" },
+    ],
+  },
+  {
+    id: "choosing-gift",
+    text: "친구에게 줄 선물을 고를 때 나는?",
+    options: [
+      { label: "실제로 쓸모가 있는지 따져 본다", preference: "T" },
+      { label: "받고 감동할 모습을 떠올린다", preference: "F" },
+    ],
+  },
+  {
+    id: "grocery-shopping",
+    text: "장을 보러 갈 때 나는?",
+    options: [
+      { label: "둘러보다가 끌리는 것을 산다", preference: "P" },
+      { label: "살 것을 적어 가서 그것만 산다", preference: "J" },
+    ],
+  },
+  {
+    id: "long-gathering",
+    text: "즐거운 모임이 세 시간째 이어지고 있다. 나는?",
+    options: [
+      { label: "슬슬 집에 가서 쉬고 싶다", preference: "I" },
+      { label: "이제부터가 진짜 재미있다", preference: "E" },
+    ],
+  },
+  {
+    id: "giving-directions",
+    text: "길을 묻는 친구에게 나는 어떻게 알려줄까?",
+    options: [
+      { label: "“두 번째 신호등에서 왼쪽으로 50미터”", preference: "S" },
+      { label: "“큰 공원 뒤쪽, 골목이 예쁜 동네”", preference: "N" },
+    ],
+  },
+  {
+    id: "friends-fight",
+    text: "다툰 친구 둘이 나를 찾아왔다. 먼저 하는 일은?",
+    options: [
+      { label: "두 사람의 속상한 마음을 달랜다", preference: "F" },
+      { label: "무엇이 문제였는지 차근차근 따져 본다", preference: "T" },
+    ],
+  },
+  {
+    id: "making-plans",
+    text: "친구와 만나기로 했다. 더 마음 편한 약속은?",
+    options: [
+      { label: "시간과 장소를 미리 정한 약속", preference: "J" },
+      { label: "“그날 보고 정하자”는 약속", preference: "P" },
+    ],
+  },
+  {
+    id: "new-hobby",
+    text: "새로운 취미를 시작한다면?",
+    options: [
+      { label: "모임에 들어가 함께 배운다", preference: "E" },
+      { label: "영상을 보며 혼자 익힌다", preference: "I" },
+    ],
+  },
+  {
+    id: "choosing-book",
+    text: "책을 고를 때 더 손이 가는 것은?",
+    options: [
+      { label: "상상력을 자극하는 새로운 세계", preference: "N" },
+      { label: "실제 경험과 쓸모 있는 정보", preference: "S" },
+    ],
+  },
+  {
+    id: "broken-rule",
+    text: "딱한 사정이 있는 사람이 규칙을 어겼다. 내 생각은?",
+    options: [
+      { label: "규칙은 모두에게 똑같아야 한다", preference: "T" },
+      { label: "사정에 따라 봐줄 수도 있다", preference: "F" },
+    ],
+  },
+  {
+    id: "many-tasks",
+    text: "할 일이 여러 개 쌓였을 때 나는?",
+    options: [
+      { label: "끌리는 것부터 오가며 한다", preference: "P" },
+      { label: "순서를 정해 하나씩 끝낸다", preference: "J" },
+    ],
+  },
+  {
+    id: "lunch-break",
+    text: "바쁜 하루 중 더 기다려지는 점심시간은?",
+    options: [
+      { label: "혼자 조용히 보내는 시간", preference: "I" },
+      { label: "여럿이 떠들며 먹는 시간", preference: "E" },
+    ],
+  },
+  {
+    id: "buying-things",
+    text: "마음에 드는 물건을 발견했다. 먼저 떠올리는 것은?",
+    options: [
+      { label: "크기, 가격, 후기 같은 정보", preference: "S" },
+      { label: "이걸로 달라질 나의 생활", preference: "N" },
+    ],
+  },
+  {
+    id: "best-compliment",
+    text: "둘 중 더 듣고 싶은 칭찬은?",
+    options: [
+      { label: "“너랑 있으면 마음이 편해.”", preference: "F" },
+      { label: "“네 판단은 정말 믿을 만해.”", preference: "T" },
+    ],
+  },
+  {
+    id: "catching-train",
+    text: "기차를 타야 하는 날, 나는?",
+    options: [
+      { label: "일찍 도착해서 여유 있게 기다린다", preference: "J" },
+      { label: "출발 시간에 거의 맞춰 도착한다", preference: "P" },
+    ],
+  },
+  {
+    id: "good-news",
+    text: "정말 기쁜 일이 생겼다. 나는?",
+    options: [
+      { label: "여기저기 바로 알린다", preference: "E" },
+      { label: "가까운 몇 명에게만 조용히 말한다", preference: "I" },
+    ],
+  },
+  {
+    id: "old-photo",
+    text: "오래된 사진을 봤을 때 먼저 떠오르는 것은?",
+    options: [
+      { label: "그 시절이 나에게 남긴 의미", preference: "N" },
+      { label: "그날 갔던 장소와 있었던 일", preference: "S" },
+    ],
+  },
+  {
+    id: "saying-no",
+    text: "부탁을 거절해야 할 때 더 신경 쓰는 것은?",
+    options: [
+      { label: "안 되는 이유를 분명히 전하는 것", preference: "T" },
+      { label: "상대가 상처받지 않게 말하는 것", preference: "F" },
+    ],
+  },
+  {
+    id: "undecided",
+    text: "아직 정하지 못한 일이 있을 때 나는?",
+    options: [
+      { label: "더 좋은 선택지가 없는지 기다려 본다", preference: "P" },
+      { label: "빨리 정해 버려야 마음이 편하다", preference: "J" },
     ],
   },
 ];
