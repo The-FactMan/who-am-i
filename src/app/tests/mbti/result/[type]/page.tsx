@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { preferenceDescriptions } from "@/data/mbti/preferences";
+import { typeDescriptions } from "@/data/mbti/type-descriptions";
 import { mbtiTypeSlugs, parseMbtiType } from "@/lib/mbti";
 
 // 16개 유형 말고 다른 주소는 404로 처리한다.
@@ -24,13 +25,39 @@ export default async function MbtiResultPage({
   const { type } = await params;
   const preferences = parseMbtiType(type);
   if (!preferences) notFound();
+  const typeDescription = typeDescriptions[type];
 
   return (
     <div className="my-auto">
       <p className="font-bold text-accent">나와 가까운 유형은</p>
       <h1 className="mt-2 text-7xl font-bold">{type.toUpperCase()}</h1>
 
-      <dl className="mt-10 border-t border-line">
+      <p className="mt-4 text-xl leading-snug font-bold">{typeDescription.title}</p>
+      <p className="mt-3 leading-relaxed text-muted">{typeDescription.summary}</p>
+
+      <h2 className="mt-10 text-lg font-bold">이런 점이 빛나요</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-accent">
+        {typeDescription.strengths.map((strength) => (
+          <li key={strength}>{strength}</li>
+        ))}
+      </ul>
+
+      <h2 className="mt-8 text-lg font-bold">이럴 때는 조금 힘들어요</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-accent">
+        {typeDescription.challenges.map((challenge) => (
+          <li key={challenge}>{challenge}</li>
+        ))}
+      </ul>
+
+      <h2 className="mt-8 text-lg font-bold">사람들과 지낼 때</h2>
+      <p className="mt-3 leading-relaxed">{typeDescription.relationships}</p>
+
+      <h2 className="mt-8 text-lg font-bold">나를 위한 작은 팁</h2>
+      <p className="mt-3 leading-relaxed">{typeDescription.tip}</p>
+
+      <h2 className="mt-10 text-lg font-bold">네 글자의 뜻</h2>
+
+      <dl className="mt-3 border-t border-line">
         {preferences.map((preference) => {
           const { name, description } = preferenceDescriptions[preference];
           return (

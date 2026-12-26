@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { axes, type Preference } from "../data/mbti/preferences";
 import { questions } from "../data/mbti/questions";
+import { typeDescriptions } from "../data/mbti/type-descriptions";
 import { calculateMbtiType, mbtiTypeSlugs, parseMbtiType } from "./mbti";
 
 /** 모든 문항에서 원하는 유형 쪽 답을 고른다. */
@@ -21,6 +22,12 @@ describe("문항", () => {
       return preferences.includes(first) && preferences.includes(second);
     });
     expect(matched).toHaveLength(3);
+  });
+});
+
+describe("유형별 설명", () => {
+  it("16개 유형에 빠짐없이 있다", () => {
+    expect(Object.keys(typeDescriptions).sort()).toEqual([...mbtiTypeSlugs].sort());
   });
 });
 
