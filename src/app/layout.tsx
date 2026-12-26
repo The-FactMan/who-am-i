@@ -11,9 +11,25 @@ const gothicA1 = Gothic_A1({
   preload: false,
 });
 
+const description = `${questions.length}개의 질문으로 알아보는 나의 성격 유형`;
+
 export const metadata: Metadata = {
   title: "who am i | 성격 유형 검사",
-  description: `${questions.length}개의 질문으로 알아보는 나의 성격 유형`,
+  description,
+  // 결과 화면은 유형별 미리보기로 바꿔 쓴다.
+  openGraph: {
+    title: "나는 어떤 사람일까? | who am i",
+    description,
+    siteName: "who am i",
+    locale: "ko_KR",
+    type: "website",
+    images: {
+      url: "/mbti/share/home.jpg",
+      width: 1200,
+      height: 630,
+      alt: "유형별 동물 16마리",
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
