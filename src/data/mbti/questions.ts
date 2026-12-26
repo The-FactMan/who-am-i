@@ -9,6 +9,7 @@ export type Question = {
 type Option = { label: string; preference: Preference };
 
 // 공식 MBTI나 다른 검사 사이트의 문항은 저작권이 있어 직접 쓴 문항만 넣는다.
+// 문항 주제를 고를 때 참고한 자료와 한계는 README.md의 "문항의 근거"에 있다.
 // 기준마다 9문항(홀수)이라 동점이 나오지 않는다. 문항 수를 바꿀 때도 홀수를 지킨다.
 // 늘 왼쪽 답만 골라도 한쪽 성향으로 쏠리지 않게 답의 순서를 섞어 두었다.
 export const questions: readonly Question[] = [
@@ -24,7 +25,7 @@ export const questions: readonly Question[] = [
     id: "travel-story",
     text: "친구가 여행 이야기를 들려줄 때 더 궁금한 것은?",
     options: [
-      { label: "그곳의 분위기와 거기서 떠오른 생각", preference: "N" },
+      { label: "왜 그곳을 골랐고 무엇을 새로 알게 됐는지", preference: "N" },
       { label: "어디에 가서 무엇을 먹고 얼마를 썼는지", preference: "S" },
     ],
   },
@@ -117,19 +118,19 @@ export const questions: readonly Question[] = [
     ],
   },
   {
-    id: "first-recipe",
-    text: "처음 만드는 요리를 할 때 나는?",
+    id: "new-year",
+    text: "새해를 맞았다. 더 자주 생각하는 것은?",
     options: [
-      { label: "적힌 양과 순서를 그대로 따른다", preference: "S" },
-      { label: "떠오르는 대로 조금씩 바꿔 본다", preference: "N" },
+      { label: "지금 하는 일을 잘 해내는 것", preference: "S" },
+      { label: "몇 년 뒤 달라져 있을 내 모습", preference: "N" },
     ],
   },
   {
-    id: "late-friend",
-    text: "친구가 약속에 30분 늦었다. 더 신경 쓰이는 것은?",
+    id: "friend-wrong-choice",
+    text: "친구가 잘못된 선택을 하려는 것 같다. 먼저 하는 일은?",
     options: [
-      { label: "미안해하는 친구의 마음", preference: "F" },
-      { label: "늦은 이유와 달라진 일정", preference: "T" },
+      { label: "왜 그러고 싶은지 마음부터 듣는다", preference: "F" },
+      { label: "문제가 되는 점을 솔직하게 말한다", preference: "T" },
     ],
   },
   {
@@ -141,11 +142,11 @@ export const questions: readonly Question[] = [
     ],
   },
   {
-    id: "focus-place",
-    text: "집중해야 할 일이 있을 때 더 끌리는 곳은?",
+    id: "group-talk",
+    text: "모임에서 이야기를 나눌 때 나는?",
     options: [
-      { label: "사람들이 오가는 카페", preference: "E" },
-      { label: "혼자 있는 조용한 방", preference: "I" },
+      { label: "먼저 이야기를 꺼내는 편이다", preference: "E" },
+      { label: "다른 사람 이야기를 듣는 편이다", preference: "I" },
     ],
   },
   {
@@ -157,11 +158,11 @@ export const questions: readonly Question[] = [
     ],
   },
   {
-    id: "choosing-gift",
-    text: "친구에게 줄 선물을 고를 때 나는?",
+    id: "final-decision",
+    text: "중요한 결정에서 끝까지 믿는 것은?",
     options: [
-      { label: "실제로 쓸모가 있는지 따져 본다", preference: "T" },
-      { label: "받고 감동할 모습을 떠올린다", preference: "F" },
+      { label: "꼼꼼히 따져 본 장단점", preference: "T" },
+      { label: "내 마음이 가는 쪽", preference: "F" },
     ],
   },
   {
@@ -181,11 +182,11 @@ export const questions: readonly Question[] = [
     ],
   },
   {
-    id: "giving-directions",
-    text: "길을 묻는 친구에게 나는 어떻게 알려줄까?",
+    id: "new-technology",
+    text: "새로운 기술 소식을 들었다. 먼저 드는 생각은?",
     options: [
-      { label: "“두 번째 신호등에서 왼쪽으로 50미터”", preference: "S" },
-      { label: "“큰 공원 뒤쪽, 골목이 예쁜 동네”", preference: "N" },
+      { label: "“지금 어디에 쓸 수 있을까?”", preference: "S" },
+      { label: "“앞으로 세상이 어떻게 바뀔까?”", preference: "N" },
     ],
   },
   {

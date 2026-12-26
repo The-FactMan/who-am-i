@@ -20,8 +20,9 @@ export default function MbtiStartPage() {
           </p>
           <StartLinks />
           <p className="mt-5 text-sm leading-relaxed">
-            재미로 보는 간단한 검사이며 공식 MBTI® 검사가 아닙니다. 답변은 지금 쓰는
-            브라우저 탭에만 잠시 보관하고 서버로 보내지 않습니다.
+            공개된 성격 검사 자료를 참고해 문항을 새로 썼습니다. 재미로 보는 간단한 검사이며
+            공식 MBTI® 검사가 아닙니다. 답변은 지금 쓰는 브라우저 탭에만 잠시 보관하고 서버로
+            보내지 않습니다.
           </p>
         </div>
         <div
