@@ -69,13 +69,19 @@ export default async function MbtiResultPage({
       style={{ "--type-accent": animal.accent } as CSSProperties}
       className="mx-auto max-w-5xl md:grid md:grid-cols-[2fr_3fr] md:gap-12 md:px-8 md:py-12"
     >
-      <AnimalImage
-        type={slug}
-        alt={`${animal.name} 그림`}
-        sizes="(min-width: 1024px) 365px, (min-width: 768px) 36vw, 100vw"
-        preload
-        className="w-full md:sticky md:top-12 md:self-start md:rounded-3xl"
-      />
+      {/* 창이 낮으면 고정했을 때 비율 아래쪽이 잘려 보여서, 높이가 넉넉할 때만 고정한다. */}
+      <div className="md:top-12 md:self-start md:[@media(min-height:45rem)]:sticky">
+        <AnimalImage
+          type={slug}
+          alt={`${animal.name} 그림`}
+          sizes="(min-width: 1024px) 365px, (min-width: 768px) 36vw, 100vw"
+          preload
+          className="w-full md:rounded-3xl"
+        />
+        <div className="hidden md:block">
+          <AxisPercents type={type} />
+        </div>
+      </div>
 
       <div className="px-6 pt-7 pb-12 md:px-0 md:pt-0">
         <p className="font-bold text-muted">
@@ -91,7 +97,10 @@ export default async function MbtiResultPage({
         <h2 className="mt-8 font-extrabold text-(--type-accent)">왜 {animal.name}일까요?</h2>
         <p className="mt-1 leading-relaxed">{animal.reason}</p>
 
-        <AxisPercents type={type} />
+        {/* 넓은 화면에서는 왼쪽 그림 아래에 보여준다. */}
+        <div className="md:hidden">
+          <AxisPercents type={type} />
+        </div>
 
         <h2 className="mt-12 text-2xl font-extrabold">이런 점이 빛나요</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-(--type-accent)">
