@@ -7,7 +7,7 @@ import { typeDescriptions } from "@/data/mbti/type-descriptions";
 import { rankCompatibility, type Relation } from "@/lib/compatibility";
 import { mbtiTypeSlugs, parseMbtiType } from "@/lib/mbti";
 import { AnimalImage } from "../../animal-image";
-import { RestartLink } from "../../restart-link";
+import { TestLink } from "../../test-link";
 import { AxisPercents } from "./axis-percents";
 import { Compatibility, type RankedType } from "./compatibility";
 import { ResultIntro } from "./result-intro";
@@ -80,6 +80,10 @@ export default async function MbtiResultPage({
         />
         <div className="hidden md:block">
           <AxisPercents type={type} />
+          <TestLink
+            visitorOnly
+            className="mt-6 block rounded-2xl bg-forest px-6 py-4 text-center text-lg font-bold text-white hover:opacity-90"
+          />
         </div>
       </div>
 
@@ -144,9 +148,7 @@ export default async function MbtiResultPage({
         </dl>
 
         <ShareButton title={`${type} ${animal.name} | who am i 성격 유형 검사`} />
-        <RestartLink className="mt-3 block rounded-2xl bg-forest px-6 py-4 text-center text-lg font-bold text-white hover:opacity-90">
-          다시 검사하기
-        </RestartLink>
+        <TestLink className="mt-3 block rounded-2xl bg-forest px-6 py-4 text-center text-lg font-bold text-white hover:opacity-90" />
         <p className="mt-6 text-sm leading-relaxed text-muted">
           재미로 보는 간단한 검사이며 공식 MBTI® 검사가 아닙니다.
         </p>
