@@ -11,6 +11,7 @@ import { RestartLink } from "../../restart-link";
 import { AxisPercents } from "./axis-percents";
 import { Compatibility, type RankedType } from "./compatibility";
 import { ResultIntro } from "./result-intro";
+import { ShareButton } from "./share-button";
 
 // 16개 유형 말고 다른 주소는 404로 처리한다.
 export const dynamicParams = false;
@@ -23,7 +24,23 @@ export async function generateMetadata({
   params,
 }: PageProps<"/tests/mbti/result/[type]">): Promise<Metadata> {
   const { type } = await params;
-  return { title: `${type.toUpperCase()} | who am i 성격 유형 검사` };
+  const typeDescription = typeDescriptions[type];
+  const animal = typeAnimals[type];
+
+  const name = `${type.toUpperCase()} ${animal.name}`;
+  return {
+    title: `${type.toUpperCase()} | who am i 성격 유형 검사`,
+    description: typeDescription.summary,
+    // 이미지의 사이트 주소는 Vercel이 주는 배포 주소로 Next.js가 채운다.
+    openGraph: {
+      title: `${name} | ${typeDescription.title}`,
+      description: typeDescription.summary,
+      siteName: "who am i",
+      locale: "ko_KR",
+      type: "website",
+      images: { url: `/mbti/share/${type}.jpg`, width: 1200, height: 630, alt: `${name} 그림` },
+    },
+  };
 }
 
 const toRankedType = (type: string): RankedType => ({
@@ -117,7 +134,8 @@ export default async function MbtiResultPage({
           })}
         </dl>
 
-        <RestartLink className="mt-10 block rounded-2xl bg-forest px-6 py-4 text-center text-lg font-bold text-white hover:opacity-90">
+        <ShareButton title={`${type} ${animal.name} | who am i 성격 유형 검사`} />
+        <RestartLink className="mt-3 block rounded-2xl bg-forest px-6 py-4 text-center text-lg font-bold text-white hover:opacity-90">
           다시 검사하기
         </RestartLink>
         <p className="mt-6 text-sm leading-relaxed text-muted">

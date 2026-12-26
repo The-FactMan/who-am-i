@@ -73,10 +73,11 @@ describe("유형별 설명", () => {
 });
 
 describe("유형별 동물", () => {
-  it("16개 유형에 이름과 그림 파일이 빠짐없이 있다", () => {
+  it("16개 유형에 이름, 그림, 공유 미리보기 이미지가 빠짐없이 있다", () => {
     expect(Object.keys(typeAnimals).sort()).toEqual([...mbtiTypeSlugs].sort());
     for (const type of mbtiTypeSlugs) {
       expect(existsSync(`public/mbti/${type}.webp`), type).toBe(true);
+      expect(existsSync(`public/mbti/share/${type}.jpg`), type).toBe(true);
     }
   });
 });
