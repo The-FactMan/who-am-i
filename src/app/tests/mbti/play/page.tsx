@@ -60,7 +60,7 @@ export default function MbtiPlayPage() {
         ) : (
           <span />
         )}
-        <p className="font-display text-lg tabular-nums">
+        <p className="font-bold tabular-nums">
           {index + 1} / {questions.length}
         </p>
       </div>
@@ -68,12 +68,12 @@ export default function MbtiPlayPage() {
         aria-label="검사 진행률"
         value={index + 1}
         max={questions.length}
-        className="mt-2 block h-3.5 w-full appearance-none overflow-hidden rounded-full bg-line [&::-moz-progress-bar]:bg-yellow [&::-webkit-progress-bar]:bg-line [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-yellow"
+        className="mt-2 block h-2 w-full appearance-none overflow-hidden rounded-full bg-line [&::-moz-progress-bar]:bg-forest [&::-webkit-progress-bar]:bg-line [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-forest"
       />
 
       <h1
         aria-live="polite"
-        className="mt-9 min-h-22 font-display text-3xl leading-snug sm:mt-14"
+        className="mt-9 min-h-25 text-2xl leading-snug font-extrabold sm:text-3xl sm:leading-snug sm:mt-14"
       >
         {question.text}
       </h1>
@@ -82,7 +82,7 @@ export default function MbtiPlayPage() {
       <div
         role="group"
         aria-label="두 문장 중 더 가까운 쪽 고르기"
-        className="mt-5 rounded-4xl bg-linear-to-r from-pink from-50% to-blue to-50% pb-5"
+        className="mt-5 rounded-3xl bg-linear-to-r from-sage from-50% to-sand to-50% pb-5"
       >
         <div className="grid grid-cols-2">
           {/* 문항이 바뀌어도 동그라미 위치가 움직이지 않게 높이를 넉넉히 잡는다. */}
@@ -112,7 +112,7 @@ export default function MbtiPlayPage() {
             >
               <span className="flex h-16 items-center">
                 <span
-                  className={`block rounded-full border-4 border-ink bg-white group-hover:bg-yellow group-aria-pressed:bg-ink ${
+                  className={`block rounded-full border-4 border-ink bg-white group-hover:bg-line group-aria-pressed:bg-ink ${
                     label === "매우" ? "size-15" : "size-10"
                   }`}
                 />

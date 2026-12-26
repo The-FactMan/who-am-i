@@ -1,6 +1,8 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { axes } from "../data/mbti/preferences";
 import { questions } from "../data/mbti/questions";
+import { typeAnimals } from "../data/mbti/type-animals";
 import { typeDescriptions } from "../data/mbti/type-descriptions";
 import {
   calculateMbtiResult,
@@ -67,6 +69,15 @@ describe("문항", () => {
 describe("유형별 설명", () => {
   it("16개 유형에 빠짐없이 있다", () => {
     expect(Object.keys(typeDescriptions).sort()).toEqual([...mbtiTypeSlugs].sort());
+  });
+});
+
+describe("유형별 동물", () => {
+  it("16개 유형에 이름과 그림 파일이 빠짐없이 있다", () => {
+    expect(Object.keys(typeAnimals).sort()).toEqual([...mbtiTypeSlugs].sort());
+    for (const type of mbtiTypeSlugs) {
+      expect(existsSync(`public/mbti/${type}.webp`), type).toBe(true);
+    }
   });
 });
 

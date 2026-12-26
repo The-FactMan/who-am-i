@@ -5,8 +5,9 @@
 ## 구조
 
 - `src/data/`: 문항과 성향 설명. 글을 고칠 때 화면 코드를 건드리지 않게 나눴다.
-- `src/lib/`: 점수 계산. 화면 없이 테스트하려고 나눴다.
+- `src/lib/`: 점수와 궁합 순위 계산. 화면 없이 테스트하려고 나눴다.
 - `src/app/tests/<검사 이름>/`: 검사별 화면
+- `public/mbti/`: 유형별 동물 그림. 파일 이름은 소문자 유형
 
 ## 지킬 것
 
@@ -24,8 +25,9 @@
 | 기준 (E/I 등) | Axis | 복수형은 axes |
 | 성향 (E, I 등 한 글자) | Preference | |
 | 기준별 비율 | Percent | |
-| 유형 얼굴 | TypeFace | 네 글자로 조합함. 생김새는 `preferences.ts`의 faceFeature |
-| 유형별 배색 | TypePalette | |
+| 유형별 동물 | TypeAnimal | 이름과 강조색은 `type-animals.ts`에 있음 |
+| 궁합 | Compatibility | 순위 규칙은 `src/lib/compatibility.ts`에 있음 |
+| 관계 (연인, 친구) | Relation | lover, friend |
 | 유형 (INFP 등) | Type | 주소에 쓰는 소문자 이름은 Slug |
 
 <!-- BEGIN:nextjs-agent-rules -->

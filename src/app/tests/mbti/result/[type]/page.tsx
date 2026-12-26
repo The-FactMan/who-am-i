@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { preferenceDescriptions } from "@/data/mbti/preferences";
+import { typeAnimals } from "@/data/mbti/type-animals";
 import { typeDescriptions } from "@/data/mbti/type-descriptions";
-import { typePaletteOf } from "@/data/mbti/type-palettes";
+import { rankCompatibility, type Relation } from "@/lib/compatibility";
 import { mbtiTypeSlugs, parseMbtiType } from "@/lib/mbti";
+import { AnimalImage } from "../../animal-image";
 import { RestartLink } from "../../restart-link";
-import { TypeFace } from "../../type-face";
 import { AxisPercents } from "./axis-percents";
+import { Compatibility, type RankedType } from "./compatibility";
 
 // 16개 유형 말고 다른 주소는 404로 처리한다.
 export const dynamicParams = false;
@@ -23,6 +25,17 @@ export async function generateMetadata({
   return { title: `${type.toUpperCase()} | who am i 성격 유형 검사` };
 }
 
+const toRankedType = (type: string): RankedType => ({
+  type,
+  animalName: typeAnimals[type].name,
+  title: typeDescriptions[type].title,
+});
+
+function rankingOf(type: string, relation: Relation) {
+  const { best, hardest } = rankCompatibility(type, relation);
+  return { best: best.map(toRankedType), hardest: hardest.map(toRankedType) };
+}
+
 export default async function MbtiResultPage({
   params,
 }: PageProps<"/tests/mbti/result/[type]">) {
@@ -31,79 +44,74 @@ export default async function MbtiResultPage({
   if (!preferences) notFound();
   const type = slug.toUpperCase();
   const typeDescription = typeDescriptions[slug];
-  const palette = typePaletteOf(type);
-  const faceFeatures = preferences.map(
-    (preference) => preferenceDescriptions[preference].faceFeature,
-  );
+  const animal = typeAnimals[slug];
 
   return (
     <div
-      style={
-        {
-          backgroundColor: palette.background,
-          "--type-accent": palette.accent,
-          "--type-track": palette.track,
-        } as CSSProperties
-      }
+      style={{ "--type-accent": animal.accent } as CSSProperties}
+      className="mx-auto max-w-5xl md:grid md:grid-cols-[2fr_3fr] md:gap-12 md:px-8 md:py-12"
     >
-      <div className="pt-8 text-center">
-        <p className="font-bold">나와 가까운 유형은</p>
-        <h1 className="font-display text-8xl leading-none">{type}</h1>
-        <TypeFace
-          type={type}
-          role="img"
-          aria-label={`${type} 얼굴: ${faceFeatures.join(", ")}`}
-          className="mx-auto mt-2 block w-60"
-        />
-      </div>
+      <AnimalImage
+        type={slug}
+        alt={`${animal.name} 그림`}
+        sizes="(min-width: 1024px) 365px, (min-width: 768px) 36vw, 100vw"
+        preload
+        className="w-full md:sticky md:top-12 md:self-start md:rounded-3xl"
+      />
 
-      <div className="mx-auto min-h-dvh max-w-2xl rounded-t-4xl bg-white px-6 pt-9 pb-12 sm:px-12">
-        <p className="font-display text-3xl leading-snug">{typeDescription.title}</p>
+      <div className="px-6 pt-7 pb-12 md:px-0 md:pt-0">
+        <p className="font-bold text-muted">나와 가까운 유형은</p>
+        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4">
+          <h1 className="text-7xl leading-none font-extrabold tracking-tighter">{type}</h1>
+          <p className="text-2xl font-extrabold text-(--type-accent)">{animal.name}</p>
+        </div>
+        <p className="mt-5 text-2xl leading-snug font-extrabold">{typeDescription.title}</p>
         <p className="mt-3 leading-relaxed text-muted">{typeDescription.summary}</p>
 
         <AxisPercents type={type} />
 
-        <h2 className="mt-10 font-display text-2xl">이런 점이 빛나요</h2>
+        <h2 className="mt-12 text-2xl font-extrabold">이런 점이 빛나요</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-(--type-accent)">
           {typeDescription.strengths.map((strength) => (
             <li key={strength}>{strength}</li>
           ))}
         </ul>
 
-        <h2 className="mt-10 font-display text-2xl">이럴 때는 조금 힘들어요</h2>
+        <h2 className="mt-12 text-2xl font-extrabold">이럴 때는 조금 힘들어요</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-(--type-accent)">
           {typeDescription.challenges.map((challenge) => (
             <li key={challenge}>{challenge}</li>
           ))}
         </ul>
 
-        <h2 className="mt-10 font-display text-2xl">사람들과 지낼 때</h2>
+        <h2 className="mt-12 text-2xl font-extrabold">사람들과 지낼 때</h2>
         <p className="mt-3 leading-relaxed">{typeDescription.relationships}</p>
 
-        <h2 className="mt-10 font-display text-2xl">나를 위한 작은 팁</h2>
+        <Compatibility
+          rankings={{ lover: rankingOf(slug, "lover"), friend: rankingOf(slug, "friend") }}
+        />
+
+        <h2 className="mt-12 text-2xl font-extrabold">나를 위한 작은 팁</h2>
         <p className="mt-3 leading-relaxed">{typeDescription.tip}</p>
 
-        <h2 className="mt-10 font-display text-2xl">네 글자의 뜻</h2>
+        <h2 className="mt-12 text-2xl font-extrabold">네 글자의 뜻</h2>
 
         <dl className="mt-3 border-t border-line">
           {preferences.map((preference) => {
-            const { name, description, faceFeature } = preferenceDescriptions[preference];
+            const { name, description } = preferenceDescriptions[preference];
             return (
               <div key={preference} className="flex gap-5 border-b border-line py-4">
                 <dt className="w-14 shrink-0">
-                  <span className="block font-display text-3xl text-(--type-accent)">{preference}</span>
+                  <span className="block text-3xl font-extrabold text-(--type-accent)">{preference}</span>
                   <span className="text-sm text-muted">{name}</span>
                 </dt>
-                <dd className="leading-relaxed">
-                  {description}
-                  <span className="mt-1 block text-sm text-muted">얼굴에서는 {faceFeature}</span>
-                </dd>
+                <dd className="leading-relaxed">{description}</dd>
               </div>
             );
           })}
         </dl>
 
-        <RestartLink className="mt-10 block rounded-full bg-ink px-6 py-4 text-center font-display text-xl text-white hover:opacity-90">
+        <RestartLink className="mt-10 block rounded-2xl bg-forest px-6 py-4 text-center text-lg font-bold text-white hover:opacity-90">
           다시 검사하기
         </RestartLink>
         <p className="mt-6 text-sm leading-relaxed text-muted">

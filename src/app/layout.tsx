@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Jua, Noto_Sans_KR } from "next/font/google";
+import { Gothic_A1 } from "next/font/google";
 import { questions } from "@/data/mbti/questions";
 import "./globals.css";
 
-const jua = Jua({ weight: "400", subsets: ["latin"], variable: "--font-jua" });
-const notoSansKr = Noto_Sans_KR({
+const gothicA1 = Gothic_A1({
+  weight: ["400", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-noto-sans-kr",
+  variable: "--font-gothic-a1",
 });
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${jua.variable} ${notoSansKr.variable}`}>
+    <html lang="ko" className={gothicA1.variable}>
       <body>
         <main>{children}</main>
       </body>

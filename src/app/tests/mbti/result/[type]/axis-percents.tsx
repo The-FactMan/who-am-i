@@ -15,7 +15,7 @@ export function AxisPercents({ type }: { type: string }) {
 
   return (
     <>
-      <h2 className="mt-10 font-display text-2xl">나의 성향 비율</h2>
+      <h2 className="mt-12 text-2xl font-extrabold">나의 성향 비율</h2>
       <ul className="mt-3 space-y-4">
         {result.axisResults.map(({ first, second, firstPercent }) => {
           const isFirst = firstPercent > 50;
@@ -33,7 +33,7 @@ export function AxisPercents({ type }: { type: string }) {
               </div>
               <div
                 aria-hidden="true"
-                className={`mt-1 flex h-3.5 overflow-hidden rounded-full bg-(--type-track) ${
+                className={`mt-1 flex h-2 overflow-hidden rounded-full bg-(--type-accent)/15 ${
                   isFirst ? "justify-start" : "justify-end"
                 }`}
               >

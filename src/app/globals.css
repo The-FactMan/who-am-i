@@ -1,17 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-noto-sans-kr), "Malgun Gothic", system-ui, sans-serif;
-  --font-display: var(--font-jua), var(--font-noto-sans-kr), sans-serif;
+  --font-sans: var(--font-gothic-a1), "Malgun Gothic", system-ui, sans-serif;
 }
 
 @theme {
-  --color-ink: #221b3a;
-  --color-muted: #5b5570;
-  --color-line: #dcd8e6;
-  --color-yellow: #ffd042;
-  --color-pink: #ffb3c7;
-  --color-blue: #8fb8ff;
+  --color-ink: #26211d;
+  --color-muted: #645b53;
+  --color-line: #e2dbd1;
+  --color-forest: #2f4a3c;
+  --color-sage: #cfdcc6;
+  --color-sand: #f4dcae;
 }
 
 body {
@@ -25,4 +24,9 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: 3px;
+}
+
+/* 짙은 배경 위에서는 기본 테두리 색이 묻힌다 */
+.bg-forest :focus-visible {
+  outline-color: #ffffff;
 }
