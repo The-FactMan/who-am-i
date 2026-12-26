@@ -23,7 +23,8 @@ export default function MbtiPlayPage() {
   // 직접 넘기기 전(null)에는 아직 답하지 않은 첫 문항을 보여준다. 새로고침하면 여기서 이어진다.
   const [movedIndex, setMovedIndex] = useState<number | null>(null);
   const [isFinished, setIsFinished] = useState(false);
-  const lastSelectedAt = useRef(0);
+  // 0으로 두면 페이지가 열린 직후의 첫 클릭까지 무시된다.
+  const lastSelectedAt = useRef(-Infinity);
 
   if (!answers) {
     return <p className="px-6 py-24 text-center text-muted">질문을 불러오고 있어요.</p>;
