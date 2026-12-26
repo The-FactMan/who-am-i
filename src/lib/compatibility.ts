@@ -18,11 +18,14 @@ function scoreOf(type: string, other: string, relation: Relation): number {
     : perceptionAndJudgment + (isSame(3) ? 4 : 0) + (isSame(0) ? 2 : 0);
 }
 
-/** 잘 맞는 유형과 노력이 필요한 유형을 1위부터 3위까지 고른다. 유형은 모두 소문자다. */
+/**
+ * 잘 맞는 유형과 노력이 필요한 유형을 1위부터 3위까지 고른다. 유형은 모두 소문자다.
+ * 자기 유형은 뺀다. 넣으면 친구 1위가 언제나 자기 유형이 된다.
+ */
 export function rankCompatibility(type: string, relation: Relation) {
-  const ranked = [...mbtiTypeSlugs].sort(
-    (a, b) => scoreOf(type, b, relation) - scoreOf(type, a, relation),
-  );
+  const ranked = mbtiTypeSlugs
+    .filter((other) => other !== type)
+    .sort((a, b) => scoreOf(type, b, relation) - scoreOf(type, a, relation));
   return {
     best: ranked.slice(0, rankCount),
     hardest: ranked.slice(-rankCount).reverse(),

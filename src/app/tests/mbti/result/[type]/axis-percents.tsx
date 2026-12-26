@@ -1,17 +1,12 @@
 "use client";
 
 import { preferenceDescriptions } from "@/data/mbti/preferences";
-import { questions } from "@/data/mbti/questions";
-import { calculateMbtiResult } from "@/lib/mbti";
-import { useSavedAnswers } from "@/lib/saved-answers";
+import { useMyResult } from "./use-my-result";
 
-/** 이 탭에서 검사한 결과와 같은 유형일 때만 비율을 보여준다. 링크로 들어온 사람은 답변이 없다. */
+/** 검사한 본인에게만 비율을 보여준다. */
 export function AxisPercents({ type }: { type: string }) {
-  const answers = useSavedAnswers();
-  if (answers?.length !== questions.length) return null;
-
-  const result = calculateMbtiResult(answers);
-  if (result.type !== type) return null;
+  const result = useMyResult(type);
+  if (!result) return null;
 
   return (
     <>

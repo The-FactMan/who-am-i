@@ -10,6 +10,7 @@ import { AnimalImage } from "../../animal-image";
 import { RestartLink } from "../../restart-link";
 import { AxisPercents } from "./axis-percents";
 import { Compatibility, type RankedType } from "./compatibility";
+import { ResultIntro } from "./result-intro";
 
 // 16개 유형 말고 다른 주소는 404로 처리한다.
 export const dynamicParams = false;
@@ -60,13 +61,18 @@ export default async function MbtiResultPage({
       />
 
       <div className="px-6 pt-7 pb-12 md:px-0 md:pt-0">
-        <p className="font-bold text-muted">나와 가까운 유형은</p>
+        <p className="font-bold text-muted">
+          <ResultIntro type={type} />
+        </p>
         <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4">
           <h1 className="text-7xl leading-none font-extrabold tracking-tighter">{type}</h1>
           <p className="text-2xl font-extrabold text-(--type-accent)">{animal.name}</p>
         </div>
         <p className="mt-5 text-2xl leading-snug font-extrabold">{typeDescription.title}</p>
         <p className="mt-3 leading-relaxed text-muted">{typeDescription.summary}</p>
+
+        <h2 className="mt-8 font-extrabold text-(--type-accent)">왜 {animal.name}일까요?</h2>
+        <p className="mt-1 leading-relaxed">{animal.reason}</p>
 
         <AxisPercents type={type} />
 

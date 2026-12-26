@@ -12,7 +12,7 @@ describe("rankCompatibility", () => {
 
   it("INFP의 친구 순위", () => {
     expect(rankCompatibility("infp", "friend")).toEqual({
-      best: ["infp", "intp", "enfp"],
+      best: ["intp", "enfp", "entp"],
       hardest: ["estj", "esfj", "istj"],
     });
   });
