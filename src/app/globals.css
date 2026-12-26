@@ -1,19 +1,28 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-noto-sans-kr), "Malgun Gothic", system-ui, sans-serif;
+  --font-display: var(--font-jua), var(--font-noto-sans-kr), sans-serif;
+}
+
 @theme {
-  --color-paper: #f4f6f1;
-  --color-ink: #1c2b26;
-  --color-muted: #52625b;
-  --color-line: #c3ccc4;
-  --color-accent: #14614a;
-  --font-sans:
-    "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --color-ink: #221b3a;
+  --color-muted: #5b5570;
+  --color-line: #dcd8e6;
+  --color-yellow: #ffd042;
+  --color-pink: #ffb3c7;
+  --color-blue: #8fb8ff;
 }
 
 body {
-  background: var(--color-paper);
+  background: #ffffff;
   color: var(--color-ink);
   /* 한글이 단어 중간에서 줄바꿈되지 않게 한다 */
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
 }

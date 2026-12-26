@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
+import { Jua, Noto_Sans_KR } from "next/font/google";
 import { questions } from "@/data/mbti/questions";
 import "./globals.css";
+
+const jua = Jua({ weight: "400", subsets: ["latin"], variable: "--font-jua" });
+const notoSansKr = Noto_Sans_KR({
+  subsets: ["latin"],
+  variable: "--font-noto-sans-kr",
+});
 
 export const metadata: Metadata = {
   title: "who am i | 성격 유형 검사",
@@ -9,11 +16,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko">
+    <html lang="ko" className={`${jua.variable} ${notoSansKr.variable}`}>
       <body>
-        <main className="mx-auto flex min-h-dvh w-full max-w-lg flex-col px-6 py-10">
-          {children}
-        </main>
+        <main>{children}</main>
       </body>
     </html>
   );

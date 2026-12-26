@@ -24,6 +24,8 @@
 | 기준 (E/I 등) | Axis | 복수형은 axes |
 | 성향 (E, I 등 한 글자) | Preference | |
 | 기준별 비율 | Percent | |
+| 유형 얼굴 | TypeFace | 네 글자로 조합함. 생김새는 `preferences.ts`의 faceFeature |
+| 유형별 배색 | TypePalette | |
 | 유형 (INFP 등) | Type | 주소에 쓰는 소문자 이름은 Slug |
 
 <!-- BEGIN:nextjs-agent-rules -->

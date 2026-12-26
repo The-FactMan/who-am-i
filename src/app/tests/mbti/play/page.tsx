@@ -6,15 +6,12 @@ import { questions } from "@/data/mbti/questions";
 import { calculateMbtiResult, type Answer } from "@/lib/mbti";
 import { saveAnswers, useSavedAnswers } from "@/lib/saved-answers";
 
-const answerButtons: readonly (readonly { answer: Answer; label: string }[])[] = [
-  [
-    { answer: 0, label: "매우" },
-    { answer: 1, label: "조금" },
-  ],
-  [
-    { answer: 2, label: "조금" },
-    { answer: 3, label: "매우" },
-  ],
+// 왼쪽 끝부터 오른쪽 끝까지 한 줄로 이어진 네 자리. 양 끝의 큰 동그라미가 "매우"다.
+const answerButtons: readonly { answer: Answer; optionIndex: 0 | 1; label: string }[] = [
+  { answer: 0, optionIndex: 0, label: "매우" },
+  { answer: 1, optionIndex: 0, label: "조금" },
+  { answer: 2, optionIndex: 1, label: "조금" },
+  { answer: 3, optionIndex: 1, label: "매우" },
 ];
 
 export default function MbtiPlayPage() {
@@ -25,7 +22,7 @@ export default function MbtiPlayPage() {
   const [isFinished, setIsFinished] = useState(false);
 
   if (!answers) {
-    return <p className="my-auto text-center text-muted">질문을 불러오고 있어요.</p>;
+    return <p className="px-6 py-24 text-center text-muted">질문을 불러오고 있어요.</p>;
   }
 
   const index = movedIndex ?? Math.min(answers.length, questions.length - 1);
@@ -49,21 +46,21 @@ export default function MbtiPlayPage() {
   }
 
   return (
-    <>
+    <div className="mx-auto min-h-dvh max-w-xl px-5 py-6 sm:py-12">
       <div className="flex min-h-11 items-center justify-between">
         {index > 0 ? (
           <button
             type="button"
             disabled={isFinished}
             onClick={() => setMovedIndex(index - 1)}
-            className="-ml-3 min-h-11 cursor-pointer px-3 font-bold text-accent"
+            className="-ml-3 min-h-11 cursor-pointer px-3 font-bold"
           >
             이전 질문
           </button>
         ) : (
           <span />
         )}
-        <p className="text-muted tabular-nums">
+        <p className="font-display text-lg tabular-nums">
           {index + 1} / {questions.length}
         </p>
       </div>
@@ -71,46 +68,65 @@ export default function MbtiPlayPage() {
         aria-label="검사 진행률"
         value={index + 1}
         max={questions.length}
-        className="mt-3 h-2 w-full appearance-none overflow-hidden rounded-full bg-line [&::-moz-progress-bar]:bg-accent [&::-webkit-progress-bar]:bg-line [&::-webkit-progress-value]:bg-accent"
+        className="mt-2 block h-3.5 w-full appearance-none overflow-hidden rounded-full bg-line [&::-moz-progress-bar]:bg-yellow [&::-webkit-progress-bar]:bg-line [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-yellow"
       />
 
-      <div className="my-auto py-10">
-        <h1 aria-live="polite" className="min-h-24 text-2xl leading-snug font-bold">
-          {question.text}
-        </h1>
-        <div className="mt-6 grid grid-cols-2 gap-3">
-          {question.options.map(({ label }, optionIndex) => (
-            <div
-              key={optionIndex}
-              role="group"
-              aria-label={label}
-              className="flex flex-col rounded-lg border-2 border-line bg-white p-3"
+      <h1
+        aria-live="polite"
+        className="mt-9 min-h-22 font-display text-3xl leading-snug sm:mt-14"
+      >
+        {question.text}
+      </h1>
+
+      {/* 두 문장과 동그라미를 상자 하나에 담아, 하나만 고르는 질문으로 보이게 한다. */}
+      <div
+        role="group"
+        aria-label="두 문장 중 더 가까운 쪽 고르기"
+        className="mt-5 rounded-4xl bg-linear-to-r from-pink from-50% to-blue to-50% pb-5"
+      >
+        <div className="grid grid-cols-2">
+          {/* 문항이 바뀌어도 동그라미 위치가 움직이지 않게 높이를 넉넉히 잡는다. */}
+          {question.options.map(({ label }) => (
+            <p
+              key={label}
+              className="flex min-h-48 items-center justify-center px-4 py-5 text-center text-lg leading-normal font-bold sm:px-8 sm:text-xl"
             >
-              {/* 문항이 바뀌어도 버튼 위치가 움직이지 않게 높이를 넉넉히 잡는다. */}
-              <p className="mb-4 flex min-h-32 grow items-center justify-center text-center leading-relaxed sm:text-lg">
-                {label}
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {answerButtons[optionIndex].map(({ answer, label: buttonLabel }) => (
-                  <button
-                    key={answer}
-                    type="button"
-                    disabled={isFinished}
-                    aria-pressed={answers[index] === answer}
-                    onClick={(event) => handleSelect(event, answer)}
-                    className="min-h-14 cursor-pointer rounded-md border-2 border-accent font-bold text-accent hover:bg-paper aria-pressed:bg-accent aria-pressed:text-white"
-                  >
-                    {buttonLabel}
-                  </button>
-                ))}
-              </div>
-            </div>
+              {label}
+            </p>
           ))}
         </div>
-        <p role="status" className="mt-6 min-h-6 text-muted">
-          {isFinished && "결과를 여는 중이에요."}
-        </p>
+        <div className="relative grid grid-cols-4 px-2">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-[14%] top-8 h-1 -translate-y-1/2 bg-ink"
+          />
+          {answerButtons.map(({ answer, optionIndex, label }) => (
+            <button
+              key={answer}
+              type="button"
+              disabled={isFinished}
+              aria-pressed={answers[index] === answer}
+              aria-label={`${label}, ${question.options[optionIndex].label}`}
+              onClick={(event) => handleSelect(event, answer)}
+              className="group relative flex cursor-pointer flex-col items-center gap-1 rounded-2xl font-bold"
+            >
+              <span className="flex h-16 items-center">
+                <span
+                  className={`block rounded-full border-4 border-ink bg-white group-hover:bg-yellow group-aria-pressed:bg-ink ${
+                    label === "매우" ? "size-15" : "size-10"
+                  }`}
+                />
+              </span>
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
-    </>
+      <p role="status" className="mt-5 min-h-6 text-center text-muted">
+        {isFinished
+          ? "결과를 여는 중이에요."
+          : "더 가까운 쪽으로 동그라미를 하나만 골라 주세요."}
+      </p>
+    </div>
   );
 }
