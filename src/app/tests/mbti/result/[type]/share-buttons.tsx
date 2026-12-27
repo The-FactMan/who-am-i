@@ -11,13 +11,17 @@ const buttonClassName =
 
 const noSubscribe = () => () => {};
 
-/** 링크 복사 버튼과, 브라우저가 지원할 때만 보이는 공유 창 버튼 */
+/** 링크 복사 버튼과, 휴대폰·태블릿에서만 보이는 공유 창 버튼 */
 export function ShareButtons({ type, title }: { type: string; title: string }) {
   const [status, setStatus] = useState<ShareStatus>("idle");
   const myResult = useMyResult(type);
+  // PC에서는 숨긴다. Windows 공유 창 안의 링크 복사 버튼이 동작하지 않는 경우가 있었다.
+  // 주로 손가락으로 누르는 기기(pointer: coarse)를 휴대폰·태블릿으로 본다.
   const canShare = useSyncExternalStore(
     noSubscribe,
-    () => typeof navigator.share === "function",
+    () =>
+      typeof navigator.share === "function" &&
+      window.matchMedia("(pointer: coarse)").matches,
     () => false,
   );
 
