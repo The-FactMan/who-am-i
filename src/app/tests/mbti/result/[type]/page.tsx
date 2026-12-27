@@ -14,7 +14,7 @@ import { AxisPercents } from "./axis-percents";
 import { CloseTypes } from "./close-types";
 import { Compatibility, type RankedType } from "./compatibility";
 import { ResultIntro } from "./result-intro";
-import { ShareButton } from "./share-button";
+import { ShareButtons } from "./share-buttons";
 
 // 16개 유형 말고 다른 주소는 404로 처리한다.
 export const dynamicParams = false;
@@ -157,7 +157,10 @@ export default async function MbtiResultPage({
             })}
           </dl>
 
-          <ShareButton title={`${type} ${animal.name} | who am i 성격 유형 검사`} />
+          <ShareButtons
+            type={type}
+            title={`${type} ${animal.name} | who am i 성격 유형 검사`}
+          />
           <TestLink className="mt-3 block rounded-2xl bg-forest px-6 py-4 text-center text-lg font-bold text-white hover:opacity-90" />
           <Link
             href="/tests/mbti/types"
