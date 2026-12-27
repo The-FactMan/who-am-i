@@ -15,7 +15,7 @@ export default function MbtiStartPage() {
             사람일까?
           </h1>
           <p className="mt-4 text-lg leading-relaxed">
-            {questions.length}개의 질문에 답하면 16가지 성격 유형 중 나를 닮은 동물을
+            {questions.length}개 안팎의 질문에 답하면 16가지 성격 유형 중 나를 닮은 동물을
             만나요. 너무 고민하지 말고 평소 모습대로 골라 주세요.
           </p>
           <StartLinks />

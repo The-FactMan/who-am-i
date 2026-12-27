@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { questions } from "../data/mbti/questions";
-import type { Answer } from "./mbti";
+import { questionsFor, type Answer } from "./mbti";
 
 const storageKey = "mbti-answers";
 const noAnswers: readonly Answer[] = [];
@@ -12,8 +11,8 @@ let currentAnswers: readonly Answer[] | null = null;
 function isAnswers(value: unknown): value is Answer[] {
   return (
     Array.isArray(value) &&
-    value.length <= questions.length &&
-    value.every((answer) => [0, 1, 2, 3].includes(answer))
+    value.every((answer) => [0, 1, 2, 3].includes(answer)) &&
+    value.length <= questionsFor(value).length
   );
 }
 

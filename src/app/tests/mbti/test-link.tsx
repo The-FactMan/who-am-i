@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { questions } from "@/data/mbti/questions";
+import { isTestFinished } from "@/lib/mbti";
 import { useSavedAnswers } from "@/lib/saved-answers";
 import { RestartLink } from "./restart-link";
 
@@ -15,7 +15,7 @@ type TestLinkProps = {
 export function TestLink({ className, visitorOnly = false }: TestLinkProps) {
   const answers = useSavedAnswers();
 
-  if (answers?.length === questions.length) {
+  if (answers && isTestFinished(answers)) {
     return visitorOnly ? null : (
       <RestartLink className={className}>다시 검사하기</RestartLink>
     );

@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useRef, useState, type MouseEvent } from "react";
 import { questions } from "@/data/mbti/questions";
-import { calculateMbtiResult, type Answer } from "@/lib/mbti";
+import { calculateMbtiResult, changeAnswer, questionsFor, type Answer } from "@/lib/mbti";
 import { saveAnswers, useSavedAnswers } from "@/lib/saved-answers";
 
 // 왼쪽 끝부터 오른쪽 끝까지 한 줄로 이어진 네 자리. 양 끝의 큰 동그라미가 "매우"다.
@@ -30,8 +30,13 @@ export default function MbtiPlayPage() {
     return <p className="px-6 py-24 text-center text-muted">질문을 불러오고 있어요.</p>;
   }
 
-  const index = movedIndex ?? Math.min(answers.length, questions.length - 1);
-  const question = questions[index];
+  const askedQuestions = questionsFor(answers);
+  const index = movedIndex ?? Math.min(answers.length, askedQuestions.length - 1);
+  const question = askedQuestions[index];
+  // 추가 문항은 몇 개가 나올지 기본 문항을 마쳐야 알 수 있어 진행률을 따로 센다.
+  const isExtra = index >= questions.length;
+  const step = isExtra ? index - questions.length + 1 : index + 1;
+  const stepCount = isExtra ? askedQuestions.length - questions.length : questions.length;
 
   function handleSelect(event: MouseEvent, answer: Answer) {
     // 더블클릭의 두 번째 클릭이 다음 문항의 답으로 들어가는 것을 막는다.
@@ -39,11 +44,10 @@ export default function MbtiPlayPage() {
     if (!answers || event.timeStamp - lastSelectedAt.current < doubleClickGuardMs) return;
     lastSelectedAt.current = event.timeStamp;
 
-    const nextAnswers = [...answers];
-    nextAnswers[index] = answer;
+    const nextAnswers = changeAnswer(answers, index, answer);
     saveAnswers(nextAnswers);
 
-    if (index < questions.length - 1) {
+    if (index < questionsFor(nextAnswers).length - 1) {
       setMovedIndex(index + 1);
       return;
     }
@@ -68,15 +72,22 @@ export default function MbtiPlayPage() {
           <span />
         )}
         <p className="font-bold tabular-nums">
-          {index + 1} / {questions.length}
+          {isExtra && "추가 질문 "}
+          {step} / {stepCount}
         </p>
       </div>
       <progress
         aria-label="검사 진행률"
-        value={index + 1}
-        max={questions.length}
+        value={step}
+        max={stepCount}
         className="mt-2 block h-2 w-full appearance-none overflow-hidden rounded-full bg-line [&::-moz-progress-bar]:bg-forest [&::-webkit-progress-bar]:bg-line [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-forest"
       />
+
+      {isExtra && (
+        <p className="mt-5 rounded-2xl bg-sage/50 px-4 py-3 leading-relaxed">
+          거의 다 왔어요. 비슷하게 나온 부분만 조금 더 물어볼게요.
+        </p>
+      )}
 
       <h1
         aria-live="polite"

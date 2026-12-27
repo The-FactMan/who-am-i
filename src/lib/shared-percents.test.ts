@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { questions } from "../data/mbti/questions";
-import { calculateMbtiResult, type Answer } from "./mbti";
+import { calculateMbtiResult, questionsFor, type Answer } from "./mbti";
 import { formatSharedPercents, parseSharedPercents } from "./shared-percents";
 
 describe("공유 링크의 비율", () => {
   it("검사 결과를 링크에 담았다가 그대로 읽는다", () => {
-    const answers = questions.map((_, index) => ((index * 7) % 4) as Answer);
+    const mainAnswers = questions.map((_, index) => ((index * 7) % 4) as Answer);
+    const answers = questionsFor(mainAnswers).map((_, index) => mainAnswers[index] ?? 0);
     const { type, axisResults } = calculateMbtiResult(answers);
     expect(parseSharedPercents(formatSharedPercents(axisResults), type)).toEqual(axisResults);
   });

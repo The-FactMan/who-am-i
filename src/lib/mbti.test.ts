@@ -1,22 +1,29 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { axes } from "../data/mbti/preferences";
-import { questions } from "../data/mbti/questions";
+import { extraQuestions, questions } from "../data/mbti/questions";
 import { typeAnimals } from "../data/mbti/type-animals";
 import { typeDescriptions } from "../data/mbti/type-descriptions";
 import {
   calculateMbtiResult,
+  changeAnswer,
   findCloseTypes,
+  isTestFinished,
   mbtiTypeSlugs,
   parseMbtiType,
+  questionsFor,
   type Answer,
 } from "./mbti";
 
 type Strength = "매우" | "조금";
 
 /** 모든 문항에서 원하는 유형 쪽 답을 같은 세기로 고른다. */
-function answersFor(type: string, strength: Strength): Answer[] {
-  return questions.map(({ id, options }) => {
+function answersFor(
+  type: string,
+  strength: Strength,
+  askedQuestions = questions,
+): Answer[] {
+  return askedQuestions.map(({ id, options }) => {
     const optionIndex = options.findIndex(({ preference }) =>
       type.includes(preference),
     );
@@ -39,6 +46,12 @@ function mixAnswers(minority: Answer[], majority: Answer[], count: number) {
   });
 }
 
+/** 기본 문항의 답에, 물어야 할 추가 문항의 답을 type 쪽 "조금"으로 붙인다. */
+function addExtraAnswers(answers: Answer[], type: string) {
+  const extras = questionsFor(answers).slice(questions.length);
+  return [...answers, ...answersFor(type, "조금", extras)];
+}
+
 const percentsOf = (answers: Answer[]) =>
   calculateMbtiResult(answers).axisResults.map(({ firstPercent }) => firstPercent);
 
@@ -57,10 +70,27 @@ describe("문항", () => {
     expect(new Set(questions.map(({ text }) => text)).size).toBe(36);
   });
 
+  it.each(axes)("%s/%s 추가 문항은 4개이고 답의 좌우가 반씩이다", (first, second) => {
+    const matched = extraQuestions.filter(({ options }) => {
+      const preferences = options.map(({ preference }) => preference);
+      return preferences.includes(first) && preferences.includes(second);
+    });
+    expect(matched).toHaveLength(4);
+    expect(matched.filter(({ options }) => options[0].preference === first)).toHaveLength(2);
+  });
+
+  it("추가 문항까지 합쳐도 id와 질문이 겹치지 않는다", () => {
+    const all = [...questions, ...extraQuestions];
+    expect(new Set(all.map(({ id }) => id)).size).toBe(52);
+    expect(new Set(all.map(({ text }) => text)).size).toBe(52);
+  });
+
   it.each([0, 1, 2, 3] as const)(
     "모든 문항에서 같은 자리(%i)만 고르면 어느 쪽으로도 쏠리지 않는다",
     (answer) => {
-      for (const percent of percentsOf(questions.map(() => answer))) {
+      for (const percent of percentsOf(
+        questionsFor(questions.map(() => answer)).map(() => answer),
+      )) {
         expect(Math.abs(percent - 50)).toBeLessThan(10);
       }
     },
@@ -101,16 +131,21 @@ describe("calculateMbtiResult", () => {
   });
 
   it.each([
-    ["ESTJ", "INFP", 52],
-    ["INFP", "ESTJ", 48],
-  ])("5 대 4로 가장 아슬아슬해도 %s로 정해진다", (majority, minority, percent) => {
+    ["ESTJ", "INFP", 56, 46],
+    ["INFP", "ESTJ", 44, 54],
+  ])("5 대 4로 %s가 앞서면 추가 문항까지 합쳐 정한다", (majority, minority, kept, flipped) => {
     const answers = mixAnswers(
       answersFor(minority, "조금"),
       answersFor(majority, "조금"),
       4,
     );
-    expect(calculateMbtiResult(answers).type).toBe(majority);
-    expect(percentsOf(answers)).toEqual(Array(4).fill(percent));
+    const keptAnswers = addExtraAnswers(answers, majority);
+    expect(calculateMbtiResult(keptAnswers).type).toBe(majority);
+    expect(percentsOf(keptAnswers)).toEqual(Array(4).fill(kept));
+
+    const flippedAnswers = addExtraAnswers(answers, minority);
+    expect(calculateMbtiResult(flippedAnswers).type).toBe(minority);
+    expect(percentsOf(flippedAnswers)).toEqual(Array(4).fill(flipped));
   });
 
   it.each([
@@ -129,6 +164,58 @@ describe("calculateMbtiResult", () => {
     expect(() =>
       calculateMbtiResult(answersFor("INFP", "매우").slice(1)),
     ).toThrow();
+  });
+});
+
+describe("추가 문항", () => {
+  /** 기본 문항에서 INFP 쪽 "조금"을 기준마다 count개 섞은 ESTJ 답 */
+  const estjWith = (count: number) =>
+    mixAnswers(answersFor("INFP", "조금"), answersFor("ESTJ", "조금"), count);
+  const extraCountOf = (answers: Answer[]) => questionsFor(answers).length - questions.length;
+
+  it("52%와 56%인 기준에는 묻고, 59%부터는 묻지 않는다", () => {
+    expect(extraCountOf(estjWith(4))).toBe(16);
+    expect(extraCountOf(estjWith(3))).toBe(16);
+    expect(extraCountOf(estjWith(2))).toBe(0);
+  });
+
+  it("비슷하게 나온 기준의 문항만 묻는다", () => {
+    const close = estjWith(4);
+    const answers = answersFor("ESTJ", "매우").map((answer, index) =>
+      questions[index].options.some(({ preference }) => preference === "S")
+        ? close[index]
+        : answer,
+    );
+    const extras = questionsFor(answers).slice(questions.length);
+    expect(extras).toHaveLength(4);
+    for (const { options } of extras) {
+      expect(options.map(({ preference }) => preference).sort()).toEqual(["N", "S"]);
+    }
+  });
+
+  it("기본 문항을 마치기 전에는 추가 문항을 정하지 않는다", () => {
+    expect(questionsFor(estjWith(4).slice(1))).toBe(questions);
+  });
+
+  it("추가 문항까지 답해야 마친 것으로 본다", () => {
+    const answers = estjWith(4);
+    expect(isTestFinished(answers)).toBe(false);
+    expect(() => calculateMbtiResult(answers)).toThrow();
+    expect(isTestFinished(addExtraAnswers(answers, "ESTJ"))).toBe(true);
+    expect(isTestFinished(estjWith(2))).toBe(true);
+    expect(isTestFinished([])).toBe(false);
+  });
+
+  it("기본 답을 바꿔 물어볼 문항이 달라지면 추가 답을 지운다", () => {
+    const answers = addExtraAnswers(estjWith(3), "ESTJ");
+    const strong = answersFor("ESTJ", "매우")[0];
+    expect(changeAnswer(answers, 0, strong)).toHaveLength(questions.length);
+  });
+
+  it("물어볼 문항이 그대로면 추가 답을 남긴다", () => {
+    const answers = addExtraAnswers(estjWith(3), "ESTJ");
+    expect(changeAnswer(answers, 0, answers[0])).toEqual(answers);
+    expect(changeAnswer(answers, 40, 3)).toHaveLength(answers.length);
   });
 });
 

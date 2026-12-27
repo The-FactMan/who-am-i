@@ -11,7 +11,7 @@ const gothicA1 = Gothic_A1({
   preload: false,
 });
 
-const description = `${questions.length}개의 질문으로 알아보는 나의 성격 유형`;
+const description = `${questions.length}개 안팎의 질문으로 알아보는 나의 성격 유형`;
 
 export const metadata: Metadata = {
   title: "who am i | 성격 유형 검사",

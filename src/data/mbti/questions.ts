@@ -302,3 +302,136 @@ export const questions: readonly Question[] = [
     ],
   },
 ];
+
+// 비율이 비슷하게 나온 기준만 더 묻는 문항. 기준마다 4문항(짝수)이라 합쳐도 13문항(홀수)이다.
+// 여러 기준이 함께 나올 때 같은 기준이 이어지지 않게 번갈아 두었다.
+export const extraQuestions: readonly Question[] = [
+  {
+    id: "after-crowd",
+    text: "하루 종일 사람들을 만난 다음 날, 나는?",
+    options: [
+      { label: "혼자 쉬면서 기운을 채우고 싶다", preference: "I" },
+      { label: "오늘도 누군가를 만나고 싶다", preference: "E" },
+    ],
+  },
+  {
+    id: "telling-story",
+    text: "겪은 일을 친구에게 전할 때 나는?",
+    options: [
+      { label: "보고 들은 것을 그대로 전한다", preference: "S" },
+      { label: "그 일이 어떤 의미였는지 말한다", preference: "N" },
+    ],
+  },
+  {
+    id: "persuading",
+    text: "누군가를 설득해야 한다면?",
+    options: [
+      { label: "근거와 사실을 차례로 보여준다", preference: "T" },
+      { label: "마음을 움직일 이야기를 들려준다", preference: "F" },
+    ],
+  },
+  {
+    id: "broken-plan",
+    text: "여행 중에 계획이 틀어졌다. 나는?",
+    options: [
+      { label: "새 계획을 세워야 마음이 놓인다", preference: "J" },
+      { label: "이것도 재미있겠다 싶다", preference: "P" },
+    ],
+  },
+  {
+    id: "next-seat",
+    text: "옆자리에 처음 보는 사람이 앉았다. 나는?",
+    options: [
+      { label: "가볍게 말을 걸어 본다", preference: "E" },
+      { label: "말을 걸어오면 대답한다", preference: "I" },
+    ],
+  },
+  {
+    id: "frustrating-explanation",
+    text: "설명을 듣다가 더 답답한 때는?",
+    options: [
+      { label: "방법만 있고 이유가 없을 때", preference: "N" },
+      { label: "이유만 길고 예시가 없을 때", preference: "S" },
+    ],
+  },
+  {
+    id: "sad-movie",
+    text: "슬픈 영화를 볼 때 나는?",
+    options: [
+      { label: "주인공의 마음에 푹 빠진다", preference: "F" },
+      { label: "한 걸음 떨어져서 본다", preference: "T" },
+    ],
+  },
+  {
+    id: "message-reply",
+    text: "급하지 않은 메시지가 왔다. 나는?",
+    options: [
+      { label: "나중에 답하려다 잊곤 한다", preference: "P" },
+      { label: "보자마자 답해 둔다", preference: "J" },
+    ],
+  },
+  {
+    id: "speaking-chance",
+    text: "여러 사람 앞에서 말할 기회가 생겼다. 나는?",
+    options: [
+      { label: "떨려도 한번 해 보고 싶다", preference: "E" },
+      { label: "되도록 다른 사람에게 맡기고 싶다", preference: "I" },
+    ],
+  },
+  {
+    id: "looking-at-painting",
+    text: "그림을 볼 때 먼저 눈이 가는 것은?",
+    options: [
+      { label: "얼마나 실제처럼 잘 그렸는지", preference: "S" },
+      { label: "무엇을 말하려는 그림인지", preference: "N" },
+    ],
+  },
+  {
+    id: "repeated-mistake",
+    text: "팀에서 한 사람이 자꾸 실수한다. 먼저 드는 생각은?",
+    options: [
+      { label: "“요즘 힘든 일이 있나?”", preference: "F" },
+      { label: "“어디서 잘못되는 걸까?”", preference: "T" },
+    ],
+  },
+  {
+    id: "packing",
+    text: "챙길 물건이 많은 날, 나는?",
+    options: [
+      { label: "전날 미리 적어 두고 챙긴다", preference: "J" },
+      { label: "나가기 전에 생각나는 대로 챙긴다", preference: "P" },
+    ],
+  },
+  {
+    id: "empty-schedule",
+    text: "며칠 동안 약속이 하나도 없다. 드는 생각은?",
+    options: [
+      { label: "오랜만에 편하다", preference: "I" },
+      { label: "심심해서 누군가를 부르고 싶다", preference: "E" },
+    ],
+  },
+  {
+    id: "fun-conversation",
+    text: "더 재미있는 대화는?",
+    options: [
+      { label: "“만약에”로 시작하는 상상 이야기", preference: "N" },
+      { label: "요즘 실제로 겪은 이야기", preference: "S" },
+    ],
+  },
+  {
+    id: "hurtful-words",
+    text: "둘 중 더 듣기 싫은 말은?",
+    options: [
+      { label: "“네 말은 앞뒤가 안 맞아.”", preference: "T" },
+      { label: "“너는 참 차가운 사람이야.”", preference: "F" },
+    ],
+  },
+  {
+    id: "housework",
+    text: "집안일은 주로 언제 하나?",
+    options: [
+      { label: "눈에 거슬릴 때 몰아서 한다", preference: "P" },
+      { label: "정해 둔 때에 꾸준히 한다", preference: "J" },
+    ],
+  },
+];
